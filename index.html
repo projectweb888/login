@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>เข้าสู่ระบบ</title>
+    <style>
+      :root {
+        --bg-1: #f5f7ff;
+        --bg-2: #eef3ff;
+        --card: rgba(255, 255, 255, 0.9);
+        --primary: #4f46e5;
+        --primary-strong: #3730a3;
+        --primary-soft: #e0e7ff;
+        --accent: #22c55e;
+        --text: #1f2937;
+        --muted: #6b7280;
+        --line: #e5e7eb;
+        --shadow: 0 18px 45px rgba(79, 70, 229, 0.18);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html, body {
+        margin: 0;
+        min-height: 100%;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+        color: var(--text);
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .login-shell {
+        width: min(100%, 420px);
+      }
+
+      .card {
+        background: var(--card);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        border-radius: 28px;
+        box-shadow: var(--shadow);
+        padding: 28px 22px 22px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 18px;
+      }
+
+      .brand-badge {
+        width: 64px;
+        height: 64px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, var(--primary), #7c3aed);
+        display: grid;
+        place-items: center;
+        box-shadow: 0 12px 24px rgba(79, 70, 229, 0.25);
+      }
+
+      .brand-badge::before {
+        content: "🔐";
+        font-size: 30px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(1.8rem, 5vw, 2.2rem);
+        text-align: center;
+        color: var(--text);
+      }
+
+      .subtitle {
+        margin: 10px 0 24px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .field {
+        margin-bottom: 16px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .input-wrap {
+        position: relative;
+      }
+
+      .input-wrap .icon {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 1rem;
+        opacity: 0.7;
+      }
+
+      input {
+        width: 100%;
+        height: 54px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: #fff;
+        padding: 0 16px 0 44px;
+        font-size: 1rem;
+        color: var(--text);
+        outline: none;
+        transition: 0.2s ease;
+      }
+
+      input:focus {
+        border-color: rgba(79, 70, 229, 0.7);
+        box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+      }
+
+      .options {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 8px 0 20px;
+        font-size: 0.86rem;
+      }
+
+      .remember {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--muted);
+      }
+
+      .remember input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        accent-color: var(--primary);
+        margin: 0;
+        padding: 0;
+      }
+
+      .link {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .primary-btn {
+        width: 100%;
+        height: 54px;
+        border: none;
+        border-radius: 14px;
+        background: linear-gradient(135deg, var(--primary), #7c3aed);
+        color: #fff;
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        box-shadow: 0 12px 22px rgba(79, 70, 229, 0.28);
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .primary-btn:active {
+        transform: translateY(1px);
+      }
+
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 22px 0 18px;
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+
+      .divider::before,
+      .divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--line);
+      }
+
+      .socials {
+        display: flex;
+        gap: 10px;
+      }
+
+      .social-btn {
+        flex: 1;
+        height: 46px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fff;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text);
+        cursor: pointer;
+      }
+
+      .register {
+        margin-top: 18px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .register a {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      @media (max-width: 420px) {
+        body {
+          padding: 16px;
+        }
+
+        .card {
+          padding: 24px 16px 18px;
+          border-radius: 24px;
+        }
+
+        .brand-badge {
+          width: 58px;
+          height: 58px;
+        }
+
+        .options {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .socials {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="login-shell">
+      <section class="card" aria-label="หน้าเข้าสู่ระบบ">
+        <div class="brand" aria-label="โลโก้แอป">
+          <div class="brand-badge" aria-hidden="true"></div>
+        </div>
+
+        <h1>เข้าสู่ระบบ</h1>
+        <p class="subtitle">ยินดีต้อนรับกลับสู่บริการของเรา</p>
+
+        <form onsubmit="window.location.href='hello.html'; return false;">
+          <div class="field">
+            <label for="email">อีเมลหรือโทรศัพท์</label>
+            <div class="input-wrap">
+              <span class="icon" aria-hidden="true">📧</span>
+              <input id="email" type="text" placeholder="กรอกอีเมลหรือหมายเลขโทรศัพท์" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="password">รหัสผ่าน</label>
+            <div class="input-wrap">
+              <span class="icon" aria-hidden="true">🔒</span>
+              <input id="password" type="password" placeholder="กรอกรหัสผ่าน" required>
+            </div>
+          </div>
+
+          <div class="options">
+            <label class="remember">
+              <input type="checkbox" />
+              <span>จดจำฉัน</span>
+            </label>
+            <a class="link" href="#">ลืมรหัสผ่าน?</a>
+          </div>
+
+          <button class="primary-btn" type="submit">เข้าสู่ระบบ</button>
+
+          <div class="divider">หรือ</div>
+
+          <div class="socials">
+            <button class="social-btn" type="button" aria-label="เข้าสู่ระบบด้วย Google">Google</button>
+            <button class="social-btn" type="button" aria-label="เข้าสู่ระบบด้วย Facebook">Facebook</button>
+          </div>
+        </form>
+
+        <div class="register">
+          ยังไม่มีบัญชีใช่ไหม? <a href="#">สมัครสมาชิก</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
